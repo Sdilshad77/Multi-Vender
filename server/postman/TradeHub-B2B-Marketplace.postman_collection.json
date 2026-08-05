@@ -367,7 +367,8 @@
             "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\n  \"status\": \"Closed\"\n}" },
-            "url": { "raw": "{{baseUrl}}/inquiries/{{inquiryId}}/status", "host": ["{{baseUrl}}"], "path": ["inquiries", "{{inquiryId}}", "status"] }
+            "url": { "raw": "{{baseUrl}}/inquiries/{{inquiryId}}/status", "host": ["{{baseUrl}}"], "path": ["inquiries", "{{inquiryId}}", "status"] },
+            "description": "Valid statuses: Pending, Replied, Closed"
           }
         }
       ]

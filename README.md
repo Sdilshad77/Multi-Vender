@@ -252,5 +252,5 @@ server/postman/TradeHub-Env.postman_environment.json
 
 - JWT is issued on login; the API also accepts `Authorization: Bearer <token>` for tooling like Postman
 - Images upload to Cloudinary — for local dev without credentials, product creation with files will fail until configured
-- Inquiry statuses: `Open` → `Contacted` → `Negotiating` → `Closed`
+- Inquiry statuses: `Pending` → `Replied` → `Closed` (supplier replies set it to `Replied`; status can also be reset back to `Pending` to reopen)
 - Blocked users get `403` on login and every authenticated request
