@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   TRADEHUB — GLOBAL DESIGN SYSTEM
+   Every color, shadow, radius and font in the app resolves
+   through the tokens below. Components never hardcode values.
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  /* ── Brand (primary) ──────────────────────────────────────── */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-soft: #dbeafe;
+  --color-primary-faint: #eff6ff;
+
+  /* ── Surfaces & borders ───────────────────────────────────── */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f5f9;
+  --color-edge: #e5e7eb;
+  --color-edge-strong: #d1d5db;
+  --color-edge-faint: #f1f5f9;
+
+  /* ── Text ─────────────────────────────────────────────────── */
+  --color-heading: #111827;
+  --color-body: #6b7280;
+  --color-body-mid: #475569;
+  --color-body-strong: #374151;
+  --color-muted: #9ca3af;
+  --color-subtle: #cbd5e1;
+
+  /* ── Sidebar / navigation surfaces ────────────────────────── */
+  --color-sidebar: #111827;
+  --color-sidebar-hover: #1f2937;
+  --color-sidebar-edge: #334155;
+  --color-sidebar-muted: #94a3b8;
+
+  /* ── Status ───────────────────────────────────────────────── */
+  --color-success: #10b981;
+  --color-success-hover: #059669;
+  --color-success-soft: #d1fae5;
+  --color-success-faint: #ecfdf5;
+
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+  --color-warning-soft: #fef3c7;
+  --color-warning-faint: #fffbeb;
+
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-danger-faint: #fef2f2;
+
+  /* ── Commerce accents ─────────────────────────────────────── */
+  --color-price: #16a34a;
+  --color-price-hover: #15803d;
+  --color-price-soft: #dcfce7;
+  --color-price-faint: #f0fdf4;
+  --color-verified: #10b981;
+  --color-line: #eef2f7;
+
+  /* ── Shadow system (one family) ───────────────────────────── */
+  --shadow-card-sm: 0 1px 2px rgb(17 24 39 / 0.05);
+  --shadow-card: 0 1px 3px rgb(17 24 39 / 0.06),
+    0 4px 12px rgb(17 24 39 / 0.05);
+  --shadow-card-lg: 0 10px 30px rgb(17 24 39 / 0.1);
+  --shadow-pop: 0 12px 40px rgb(17 24 39 / 0.16);
+  --shadow-pop-lg: 0 24px 60px rgb(17 24 39 / 0.22);
+}
+
+/* ── Base layer ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-heading;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-primary-hover;
+  }
+}
+
+/* ── Design system component classes ────────────────────────── */
+@layer components {
+  /* Responsive page gutter */
+  .page-wrap {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-2xl border border-edge bg-surface shadow-card;
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-edge-strong hover:shadow-card-lg;
+  }
+
+  /* Form fields — one family */
+  .field {
+    @apply h-11 w-full rounded-xl border border-edge-strong bg-surface px-3.5 text-sm text-heading outline-none transition-all placeholder:text-muted focus:border-primary focus:ring-4 focus:ring-primary-soft disabled:cursor-not-allowed disabled:bg-surface-alt disabled:text-muted;
+  }
+  .field-error {
+    @apply border-danger focus:border-danger focus:ring-danger-soft;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold text-body-strong;
+  }
+  .field-hint {
+    @apply mt-1.5 text-xs text-muted;
+  }
+
+  /* Section headers */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-primary-faint px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary-hover;
+  }
+  .section-title {
+    @apply text-2xl font-black tracking-tight text-heading sm:text-3xl;
+  }
+  .section-subtitle {
+    @apply mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-body sm:text-base;
+  }
+
+  /* KPI */
+  .kpi {
+    @apply flex items-center gap-4 rounded-2xl border border-edge bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-lg sm:p-6;
+  }
+  .kpi-icon {
+    @apply flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl;
+  }
+
+  /* Sidebar nav */
+  .nav-section-label {
+    @apply mb-1.5 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-sidebar-muted/70;
+  }
+  .nav-item {
+    @apply flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-muted transition-colors hover:bg-sidebar-hover hover:text-surface;
+  }
+  .nav-item-active {
+    @apply bg-primary text-surface shadow-card-sm hover:bg-primary hover:text-surface;
+  }
+  .panel-title {
+    @apply flex items-center gap-2 text-sm font-bold text-heading;
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-surface-alt;
+  }
+
+  /* Pulsing live dot */
+  .dot-pulse {
+    @apply relative;
+  }
+  .dot-pulse::after {
+    content: "";
+    @apply absolute inset-0 animate-ping rounded-full bg-current opacity-60;
+  }
+
+  /* Hide scrollbars on horizontal scrollers */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mesh hero background */
+  .bg-mesh {
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(at 20% 20%, rgb(37 99 235 / 0.08) 0px, transparent 45%),
+      radial-gradient(at 80% 10%, rgb(16 185 129 / 0.07) 0px, transparent 40%),
+      radial-gradient(at 70% 90%, rgb(245 158 11 / 0.06) 0px, transparent 45%);
+  }
+}
