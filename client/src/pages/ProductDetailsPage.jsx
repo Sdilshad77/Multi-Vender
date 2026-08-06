@@ -11,6 +11,7 @@ import {
   Package,
   Plus,
   ShieldCheck,
+  ShoppingCart,
   Truck,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -21,6 +22,7 @@ import ProductImage from "../components/ui/ProductImage";
 import Avatar from "../components/ui/Avatar";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
+import BuyNowModal from "../components/ui/BuyNowModal";
 import Modal from "../components/ui/Modal";
 import Textarea from "../components/ui/Textarea";
 import EmptyState from "../components/ui/EmptyState";
@@ -38,6 +40,7 @@ const ProductDetailsPage = () => {
 
   const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [buyOpen, setBuyOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -236,10 +239,16 @@ const ProductDetailsPage = () => {
           </div>
 
           <div className="mt-6">
-            <Button size="lg" className="w-full sm:w-auto" onClick={openInquiry}>
-              <MessageSquarePlus size={17} />
-              Send Inquiry to Supplier
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button size="lg" className="flex-1 sm:flex-none" onClick={() => setBuyOpen(true)}>
+                <ShoppingCart size={17} />
+                Buy Now
+              </Button>
+              <Button size="lg" variant="secondary" className="flex-1 sm:flex-none" onClick={openInquiry}>
+                <MessageSquarePlus size={17} />
+                Send Inquiry to Supplier
+              </Button>
+            </div>
           </div>
 
           <div className="mt-8">
@@ -328,6 +337,8 @@ const ProductDetailsPage = () => {
           </Button>
         </div>
       </Modal>
+
+      <BuyNowModal product={product} open={buyOpen} onClose={() => setBuyOpen(false)} />
     </div>
   );
 };

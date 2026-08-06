@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { BadgeCheck, ChevronRight } from "lucide-react";
+import { BadgeCheck, ShoppingCart } from "lucide-react";
 import ProductImage from "./ProductImage";
 import Badge from "./Badge";
+import BuyNowModal from "./BuyNowModal";
 import { formatCurrency } from "../../utils/format";
 
 const ProductCard = ({ product, compact = false }) => {
+  const [buyOpen, setBuyOpen] = useState(false);
   const image = product?.images?.[0]?.url;
   const categoryName =
     typeof product?.category === "object" && product.category?.name
@@ -38,10 +41,11 @@ const ProductCard = ({ product, compact = false }) => {
   }
 
   return (
-    <Link
-      to={`/products/${product._id}`}
-      className="card card-hover group block overflow-hidden bg-surface"
-    >
+    <>
+      <Link
+        to={`/products/${product._id}`}
+        className="card card-hover group block overflow-hidden bg-surface"
+      >
       <div className="relative border-b border-line">
         <ProductImage
           src={image}
@@ -83,16 +87,24 @@ const ProductCard = ({ product, compact = false }) => {
               </span>
             </div>
             <p className="mt-0.5 text-[11px] text-muted">
-              MOQ {formatCurrency(product.moq)} / {product.unit}
+              MOQ {product.moq} / {product.unit}
             </p>
           </div>
-          <ChevronRight
-            size={18}
-            className="flex-shrink-0 text-body-mid transition-colors group-hover:text-primary"
-          />
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setBuyOpen(true);
+            }}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-bold text-surface shadow-card-sm transition-colors hover:bg-primary-hover"
+          >
+            <ShoppingCart size={13} /> Buy Now
+          </button>
         </div>
       </div>
-    </Link>
+      </Link>
+      <BuyNowModal product={product} open={buyOpen} onClose={() => setBuyOpen(false)} />
+    </>
   );
 };
 

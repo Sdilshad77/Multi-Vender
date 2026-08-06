@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import Hero from "../sections/home/Hero";
 import CategoryStrip from "../sections/home/CategoryStrip";
 import TrendingProducts from "../sections/home/TrendingProducts";
+import PromoBanner from "../sections/home/PromoBanner";
+import HowItWorks from "../sections/home/HowItWorks";
 import PopularSuppliers from "../sections/home/PopularSuppliers";
 import TrustStrip from "../sections/home/TrustStrip";
 import { fetchCategories } from "../features/categories/categoriesSlice";
@@ -26,9 +28,11 @@ const HomePage = () => {
 
   return (
     <>
-      <Hero categories={categories} />
+      <Hero categories={categories} products={products} />
       <CategoryStrip categories={categories} status={categoriesStatus} />
       <TrendingProducts products={products} status={productsStatus} />
+      <PromoBanner />
+      <HowItWorks />
       <PopularSuppliers suppliers={suppliers} status={suppliersStatus} />
       <TrustStrip />
     </>
