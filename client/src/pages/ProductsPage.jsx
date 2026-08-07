@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
@@ -10,6 +10,8 @@ import Select from "../components/ui/Select";
 import Pagination from "../components/ui/Pagination";
 import EmptyState from "../components/ui/EmptyState";
 import ErrorState from "../components/ui/ErrorState";
+
+const MAX_AUTO_RETRIES = 2;
 
 const sortOptions = [
   { value: "", label: "Newest first" },
@@ -27,6 +29,7 @@ const ProductsPage = () => {
   const sort = searchParams.get("sort") || "";
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const retriesRef = useRef({ products: 0, categories: 0 });
 
   const { products, totalPages, currentPage, totalProducts, status, error } = useSelector(
     (state) => state.products,
@@ -41,6 +44,30 @@ const ProductsPage = () => {
   useEffect(() => {
     dispatch(fetchProducts({ page, limit: 12, search, category, sort }));
   }, [dispatch, page, search, category, sort]);
+
+  useEffect(() => {
+    const retries = retriesRef.current;
+    const timers = [];
+
+    if (categoriesStatus === "succeeded") retries.categories = 0;
+    if (categoriesStatus === "failed" && retries.categories < MAX_AUTO_RETRIES) {
+      retries.categories += 1;
+      timers.push(setTimeout(() => dispatch(fetchCategories()), 3000));
+    }
+
+    if (status === "succeeded") retries.products = 0;
+    if (status === "failed" && retries.products < MAX_AUTO_RETRIES) {
+      retries.products += 1;
+      timers.push(
+        setTimeout(
+          () => dispatch(fetchProducts({ page, limit: 12, search, category, sort })),
+          3000,
+        ),
+      );
+    }
+
+    return () => timers.forEach((t) => clearTimeout(t));
+  }, [dispatch, status, categoriesStatus, page, search, category, sort]);
 
   const updateParams = (updates) => {
     const next = new URLSearchParams(searchParams);
