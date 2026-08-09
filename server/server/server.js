@@ -31,8 +31,10 @@ app.use(
     origin: (origin, callback) => {
       // Non-browser clients (curl, scripts, postman) send no Origin header.
       if (!origin) return callback(null, true);
+      // Allow any local dev origin (any port, e.g. localhost:5174).
+      const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
       // In development allow any local dev origin; in production restrict to CLIENT_URL.
-      if (process.env.NODE_ENV !== "production" || allowedOrigins.includes(origin)) {
+      if (isLocal || process.env.NODE_ENV !== "production" || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
       callback(new Error("Not allowed by CORS"));
