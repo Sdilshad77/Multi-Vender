@@ -33,7 +33,8 @@ const Footer = () => {
             <li><Link className="transition-colors hover:text-surface" to="/register">Become a Supplier</Link></li>
             <li><Link className="transition-colors hover:text-surface" to="/register">Open a Buyer Account</Link></li>
             <li><Link className="transition-colors hover:text-surface" to="/login">Sign In</Link></li>
-            <li><Link className="transition-colors hover:text-surface" to="/suppliers">Verified Partners</Link></li>
+<li><Link className="transition-colors hover:text-surface" to="/suppliers">Verified Partners</Link></li>
+            <li><Link className="transition-colors hover:text-surface" to="/privacy">Privacy Policy</Link></li>
           </ul>
         </div>
 
@@ -42,6 +43,7 @@ const Footer = () => {
             Support
           </h4>
           <ul className="space-y-2.5 text-sm">
+            <li><Link className="transition-colors hover:text-surface" to="/contact">Contact Us</Link></li>
             <li>help@tradehub.in</li>
             <li>Mon – Sat, 9am – 7pm IST</li>
             <li className="pt-1 text-xs text-sidebar-muted/60">

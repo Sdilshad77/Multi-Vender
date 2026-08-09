@@ -17,6 +17,8 @@ import RegisterPage from "./pages/auth/RegisterPage";
 import ProfilePage from "./pages/ProfilePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ForbiddenPage from "./pages/ForbiddenPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import ContactPage from "./pages/ContactPage";
 
 import BuyerDashboard from "./pages/buyer/BuyerDashboard";
 import BuyerInquiriesPage from "./pages/buyer/BuyerInquiriesPage";
@@ -69,7 +71,9 @@ const AppRoutes = () => {
           <Route path="/products/:id" element={<ProductDetailsPage />} />
           <Route path="/suppliers" element={<SuppliersPage />} />
           <Route path="/suppliers/:id" element={<SupplierDetailsPage />} />
-          <Route path="/403" element={<ForbiddenPage />} />
+<Route path="/403" element={<ForbiddenPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 

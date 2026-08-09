@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://multi-vender-pi.vercel.app/sitemap.xml
