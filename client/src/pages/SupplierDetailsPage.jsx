@@ -127,7 +127,7 @@ const SupplierDetailsPage = () => {
                 <a
                   href={/^https?:\/\//.test(supplier.website) ? supplier.website : `https://${supplier.website}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-primary hover:underline"
                 >
                   <Globe size={13} /> Website

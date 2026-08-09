@@ -282,7 +282,7 @@ const ProductDetailsPage = () => {
                   <a
                     href={supplier.website}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-1 text-primary hover:underline"
                   >
                     <Globe size={12} /> Website

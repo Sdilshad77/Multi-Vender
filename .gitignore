@@ -26,5 +26,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
+# Vercel
+.vercel/
+
 # Misc
 coverage/
